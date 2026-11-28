@@ -43,6 +43,7 @@ README = ROOT / 'README.md'
 SITE = ROOT / 'html'
 BUILD = ROOT / 'src/build/dx7'
 SCREEN_C = ROOT / 'src/app/screen.c'
+SITE_URL = 'https://midihax.github.io/fm1-doodler/html/'  # GitHub Pages
 
 # ---- The firmware's font, read from screen.c --------------------------------
 
@@ -269,7 +270,7 @@ def update_readme(m):
         f'**Version {m["version"]}** (build `{m["build_id"][:16]}`, {m["built"]})\n'
         '\n'
         f'- [`html/firmware/{m["file"]}`](html/firmware/{m["file"]}): the firmware package, '
-        f'{m["bytes"]:,} bytes, for [`html/flash.html`](html/flash.html) or your own flasher.\n'
+        f'{m["bytes"]:,} bytes, for the [flash page]({SITE_URL}flash.html) or your own flasher.\n'
         f'- SHA-256: `{m["sha256"]}`\n'
         f'- Update identity `{m["product"]}`, FM1 Open SDK family {m["family"]}. '
         f'Details in [`manifest.json`](html/firmware/manifest.json).\n'

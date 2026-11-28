@@ -4,16 +4,16 @@ A generative MIDI sequencer for the **M-VAVE FM-1**: custom firmware with 16 tra
 
 ![Doodler's Perform page](html/img/screens/perform.png)
 
-- **[Help guide](html/index.html)**: how every page and control works, with screens captured from the device.
-- **[Cheat sheet (PDF)](html/cheatsheet.pdf)**: one printable page with the keys, the pages and the MIDI map.
-- **[Flash the firmware](html/flash.html)**: install it from desktop Chrome or Edge over USB (serve `html/` over https or `python -m http.server`).
+- **[Help guide](https://midihax.github.io/fm1-doodler/html/)**: how every page and control works, with screens captured from the device.
+- **[Cheat sheet (PDF)](https://midihax.github.io/fm1-doodler/html/cheatsheet.pdf)**: one printable page with the keys, the pages and the MIDI map.
+- **[Flash the firmware](https://midihax.github.io/fm1-doodler/html/flash.html)**: install it from desktop Chrome or Edge over USB. No software to install.
 
 ## Firmware
 
 <!-- firmware: written by tools/make_site.py --firmware -->
 **Version 0.1.0** (build `a10555140fc2e87a`, 2026-11-28 21:10 UTC)
 
-- [`html/firmware/Doodler.fwsc`](html/firmware/Doodler.fwsc): the firmware package, 492,084 bytes, for [`html/flash.html`](html/flash.html) or your own flasher.
+- [`html/firmware/Doodler.fwsc`](html/firmware/Doodler.fwsc): the firmware package, 492,084 bytes, for the [flash page](https://midihax.github.io/fm1-doodler/html/flash.html) or your own flasher.
 - SHA-256: `f626438b0df2d17262b0488d94400eca5d52e26bcda3a38b84d5146be11735fe`
 - Update identity `FM-1_8000014`, FM1 Open SDK family 7. Details in [`manifest.json`](html/firmware/manifest.json).
 <!-- /firmware -->
