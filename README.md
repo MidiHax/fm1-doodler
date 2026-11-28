@@ -18,17 +18,7 @@ A generative MIDI sequencer for the **M-VAVE FM-1**: custom firmware with 16 tra
 - Update identity `FM-1_8000014`, FM1 Open SDK family 7. Details in [`manifest.json`](html/firmware/manifest.json).
 <!-- /firmware -->
 
-## Status
-
-**Status:** all 8 phases of the build plan (version 0.1.0).
-- All three engines (PAD, DRONE and MOTIF) run on any of the 16 tracks and follow the shared harmony, in time: under 0.5 ms late at worst with every track playing and every mod slot on.
-- Presets P01–P16, user patterns and rhythms (25–64) with their editors, saved to Flash, with SysEx backup and restore (`tools/preset_sysex.py`).
-- Modulation: 4 LFOs, 4 fixed modulators and a 16-slot mod matrix reaching harmony, noise, track settings and CCs. Perlin-noise patterns, swing, humanize, probability, offset and accent masks.
-- A chord sequencer: 8 sequences of four 8-step sections and a 16-slot song, armed from the ARM key.
-- MIDI input: a control channel (notes for the chord, the Appendix F CC map, Program Change, MIDI mod sources), a transpose channel, thru and Harmony out.
-- An external clock from TRS, USB or Bluetooth, and the metronome click.
-
-- Built the same way as [FM1-MidiProc](https://github.com/MidiHax/fm1-midi-processor), and reuses its build system, flasher, screen layer and MIDI I/O.
+Built the same way as [FM1-MidiProc](https://github.com/MidiHax/fm1-midi-processor), and reuses its build system, flasher, screen layer and MIDI I/O.
 
 ## Repository
 
