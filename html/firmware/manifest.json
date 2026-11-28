@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "Doodler",
+  "version": "0.1.0",
+  "file": "Doodler.fwsc",
+  "product": "FM-1_8000014",
+  "release_version": "V14",
+  "build_id": "a10555140fc2e87a78c8be8fb59b176499cee0939c647937ab5b3977d72b9bdb",
+  "family": 7,
+  "bytes": 492084,
+  "sha256": "f626438b0df2d17262b0488d94400eca5d52e26bcda3a38b84d5146be11735fe",
+  "built": "2026-11-28 21:10 UTC"
+}

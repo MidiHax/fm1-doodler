@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doodler Cheat Sheet</title>
+<!-- One-page printable cheat sheet. Source for cheatsheet.pdf: Letter landscape,
+     no header/footer (python tools/make_site.py --pdf). Layout from FM1-MidiProc's. -->
+<style>
+@page { size: 11in 8.5in; margin: 0.3in; }
+:root {
+  --text: #1c2226; --dim: #5d6971; --line: #d3d9de;
+  --page: #00838f; --page-bg: #e0f3f4;
+  --key: #c2410c; --key-bg: #fdeee5;
+  --deg: #6d3fc8; --deg-bg: #efe9fb;
+  --act: #1d5fbf; --act-bg: #e6eefb;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: var(--text); }
+body { font: 7.3pt/1.2 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { width: 10.4in; height: 7.9in; margin: 0 auto; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; overflow: hidden; }
+@media screen { body { background: #e9ecef; padding: 16px; } .sheet { background: #fff; padding: 0.3in; width: 11in; height: 8.5in; box-shadow: 0 2px 10px rgba(0,0,0,.15); } }
+header { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--text); padding-bottom: 3px; }
+header h1 { font-size: 15pt; margin: 0; letter-spacing: -.01em; }
+header .sub { color: var(--dim); font-size: 9pt; }
+header .ver { margin-left: auto; color: var(--dim); font-size: 8pt; }
+.top { display: grid; grid-template-columns: 5.0in 1fr; gap: 12px; align-items: start; }
+.panel svg { width: 100%; height: auto; display: block; }
+h2 { font-size: 9pt; margin: 0 0 3px; padding: 2px 6px; border-radius: 3px; color: #fff; background: var(--c, var(--text)); letter-spacing: .02em; }
+h3 { font-size: 8.2pt; margin: 5px 0 2px; color: var(--c, var(--text)); }
+section { min-width: 0; }
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: 1px 4px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { font-size: 7.2pt; color: var(--dim); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { white-space: nowrap; }
+.k { display: inline-block; font-weight: 700; font-size: 7.3pt; padding: 0 4px; border-radius: 3px; border: 1px solid var(--c, #8a959b);
+  background: var(--b, #fff); color: var(--c, var(--text)); line-height: 1.45; white-space: nowrap; }
+.pg { --c: var(--page); --b: var(--page-bg); }
+.ky { --c: var(--key); --b: var(--key-bg); }
+.dg { --c: var(--deg); --b: var(--deg-bg); }
+.ac { --c: var(--act); --b: var(--act-bg); }
+.arrow { color: var(--dim); }
+.dim { color: var(--dim); }
+.mono { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-weight: 700; font-size: 7.5pt; }
+.note { font-size: 7.4pt; color: var(--dim); margin: 3px 0 0; }
+.cols { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; min-height: 0; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; vertical-align: -1px; margin-right: 3px; }
+footer { border-top: 1px solid var(--line); padding-top: 3px; font-size: 7.3pt; color: var(--dim); display: flex; gap: 14px; flex-wrap: wrap; }
+footer b { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <h1>Doodler</h1>
+  <span class="sub">Cheat sheet: a 16-track generative MIDI sequencer for the M-VAVE FM-1</span>
+  <span class="ver">Firmware 0.1.0 · full guide: html/index.html</span>
+</header>
+
+<div class="top">
+  <div class="panel">
+    <svg viewBox="0 0 1000 400" role="img" aria-label="FM-1 panel with every control labelled with its function">
+      <defs><style>
+        .body{fill:#2b2f31}
+        .ctl{fill:#16191b;stroke:#4a5256;stroke-width:1.5}
+        .t{fill:#e6ebee;font:600 15px "Segoe UI",sans-serif;text-anchor:middle}
+        .s{fill:#b7c2c7;font:500 11.5px "Segoe UI",sans-serif;text-anchor:middle}
+        .pgb{stroke:#4fd1dc;stroke-width:2.5}
+        .acb{stroke:#6aa5ff;stroke-width:2.5}
+        .wk{fill:#eef1f3;stroke:#3a4246;stroke-width:1}
+        .bk{fill:#121416;stroke:#3a4246;stroke-width:1}
+        .kn{font:700 13px "Segoe UI",sans-serif;text-anchor:middle}
+        .ks{font:600 10.5px "Segoe UI",sans-serif;text-anchor:middle}
+      </style></defs>
+      <rect class="body" x="4" y="4" width="992" height="392" rx="26"/>
+      <!-- encoders -->
+      <circle class="ctl" cx="70" cy="62" r="20"/><text class="t" x="70" y="30">MASTER</text><text class="s" x="70" y="98">click volume</text>
+      <circle class="ctl" cx="170" cy="62" r="20"/><text class="t" x="170" y="30">SELECT</text><text class="s" x="170" y="98">move focus</text>
+      <circle class="ctl" cx="70" cy="150" r="20"/><text class="t" x="70" y="118">PRESETS</text><text class="s" x="70" y="186">select track</text>
+      <circle class="ctl" cx="170" cy="150" r="20"/><text class="t" x="170" y="118">ALGORITHM</text><text class="s" x="170" y="186">change value</text>
+      <rect class="ctl acb" x="230" y="44" width="56" height="30" rx="6"/><text class="t" x="258" y="64">OCT−</text>
+      <rect class="ctl acb" x="230" y="86" width="56" height="30" rx="6"/><text class="t" x="258" y="106">OCT+</text>
+      <text class="s" x="258" y="132">step ±1</text>
+      <rect x="305" y="26" width="160" height="160" rx="10" fill="#0b0d0e"/>
+      <image href="img/screens/perform.png" x="313" y="34" width="144" height="144" preserveAspectRatio="none" style="image-rendering:pixelated"/>
+      <!-- knobs -->
+      <circle class="ctl" cx="520" cy="50" r="17"/><text class="t" x="520" y="22">K1</text>
+      <circle class="ctl" cx="600" cy="50" r="17"/><text class="t" x="600" y="22">K2</text>
+      <circle class="ctl" cx="680" cy="50" r="17"/><text class="t" x="680" y="22">K3</text>
+      <circle class="ctl" cx="760" cy="50" r="17"/><text class="t" x="760" y="22">K4</text>
+      <text class="s" x="640" y="86">the page's footer settings</text>
+      <!-- buttons -->
+      <g>
+        <rect class="ctl pgb" x="500" y="100" width="62" height="40" rx="7"/><text class="t" x="531" y="118">FX</text><text class="s" x="531" y="133">MIDI In</text>
+        <rect class="ctl acb" x="570" y="100" width="62" height="40" rx="7"/><text class="t" x="601" y="118">SEL</text><text class="s" x="601" y="133">shift</text>
+        <rect class="ctl pgb" x="640" y="100" width="62" height="40" rx="7"/><text class="t" x="671" y="118">ENV</text><text class="s" x="671" y="133">Harmony</text>
+        <rect class="ctl pgb" x="710" y="100" width="62" height="40" rx="7"/><text class="t" x="741" y="118">LFO</text><text class="s" x="741" y="133">LFO·Matrix</text>
+        <rect class="ctl pgb" x="780" y="100" width="62" height="40" rx="7"/><text class="t" x="811" y="118">EDIT</text><text class="s" x="811" y="133">Track·Out</text>
+        <rect class="ctl pgb" x="850" y="100" width="62" height="40" rx="7"/><text class="t" x="881" y="118">GLO</text><text class="s" x="881" y="133">Clock·Metr</text>
+        <rect class="ctl pgb" x="500" y="150" width="62" height="40" rx="7"/><text class="t" x="531" y="168">HOME</text><text class="s" x="531" y="183">Perform</text>
+        <rect class="ctl pgb" x="570" y="150" width="62" height="40" rx="7"/><text class="t" x="601" y="168">SAVE</text><text class="s" x="601" y="183">Presets…</text>
+        <rect class="ctl pgb" x="640" y="150" width="62" height="40" rx="7"/><text class="t" x="671" y="168">ARP</text><text class="s" x="671" y="183">Pat·Rhy·NZ</text>
+        <rect class="ctl pgb" x="710" y="150" width="62" height="40" rx="7"/><text class="t" x="741" y="168">SEQ</text><text class="s" x="741" y="183">Chords·Song</text>
+        <rect class="ctl acb" x="780" y="150" width="62" height="40" rx="7"/><text class="t" x="811" y="168">PLAY</text><text class="s" x="811" y="183">start/stop</text>
+        <rect class="ctl acb" x="850" y="150" width="62" height="40" rx="7"/><text class="t" x="881" y="168">REC</text><text class="s" x="881" y="183">save ×2</text>
+      </g>
+      <!-- keys -->
+      <rect x="60" y="210" width="880" height="176" rx="14" fill="#1d2123"/>
+      <g id="keys">
+        <!-- 16 white keys: tracks -->
+      </g>
+    </svg>
+  </div>
+
+  <section>
+    <h2 style="--c:var(--key)">The keys</h2>
+    <table>
+      <tr><td><span class="k ky">White 1–16</span></td><td>Play / pause track 1–16 (resumes at the next bar). Lit = playing, blinking = armed while stopped</td></tr>
+      <tr><td><span class="k dg">I–VII</span></td><td>Chord degree. Lands at the Harmony Quantize point (amber until then)</td></tr>
+      <tr><td><span class="k ky">SEL</span>+<span class="k dg">I–VII</span></td><td>Type: TRIAD 7TH SUS2 SUS4 6TH 9TH ALT (again: ALT B)</td></tr>
+      <tr><td><span class="k ky">ARM</span></td><td>Arm the chord sequence: starts at the next bar / with PLAY. Again: ends with the step</td></tr>
+      <tr><td><span class="k ky">RSY</span></td><td>Restart every motif at the next downbeat</td></tr>
+      <tr><td><span class="k ky">MOD</span></td><td>MOD ALL on/off (freezes every mod slot)</td></tr>
+      <tr><td><span class="k ky">TAP</span></td><td>Tap tempo; flashes on the beat</td></tr>
+      <tr><td><span class="k ky">SEL</span>+<span class="k ky">TAP</span></td><td>White keys: play/pause ↔ <b>mute</b> (header <span class="mono">M</span>)</td></tr>
+      <tr><td><span class="k ky">SEL</span>+<span class="k ky">White</span></td><td>Track's Mod on/off (dimmed on Perform)</td></tr>
+      <tr><td><span class="k ac">SEL</span>+<span class="k ac">PLAY</span></td><td><b>PANIC</b>: all notes off</td></tr>
+    </table>
+  </section>
+</div>
+
+<div class="cols">
+  <section>
+    <h2 style="--c:var(--page)">Pages</h2>
+    <table>
+      <tr><td><span class="k pg">HOME</span></td><td>Perform: chord, preset, song, 16 tracks, knob footer</td></tr>
+      <tr><td><span class="k pg">EDIT</span></td><td>Track (engine settings) <span class="arrow">→</span> Track Output (channel, port, velocity, humanize, swing, mod, transpose, range)</td></tr>
+      <tr><td><span class="k pg">ARP</span></td><td>Pattern Editor <span class="arrow">→</span> Rhythm Editor <span class="arrow">→</span> Noise</td></tr>
+      <tr><td><span class="k pg">SEQ</span></td><td>Chord Sequencer <span class="arrow">→</span> Song</td></tr>
+      <tr><td><span class="k pg">LFO</span></td><td>LFOs <span class="arrow">→</span> Mod Matrix</td></tr>
+      <tr><td><span class="k pg">ENV</span></td><td>Harmony: key, mode, type, invert, quantize</td></tr>
+      <tr><td><span class="k pg">FX</span></td><td>MIDI In: control &amp; transpose channels, keyboard, thru, harmony out</td></tr>
+      <tr><td><span class="k pg">GLO</span></td><td>Clock (BPM, bar, swing, source, outs, timing) <span class="arrow">→</span> Metronome</td></tr>
+      <tr><td><span class="k pg">SAVE</span></td><td>Presets <span class="arrow">→</span> Libraries <span class="arrow">→</span> SysEx</td></tr>
+    </table>
+    <p class="note">Press a page button again for the next page of its group. SELECT moves, ALGORITHM / OCT± change. Everything applies at once; <span class="mono">*</span> = unsaved.</p>
+
+    <h3 style="--c:var(--page)">Perform footer (KNOB 1–4)</h3>
+    <table>
+      <tr><td>PAD</td><td>Position · Range · Spread · Strum</td></tr>
+      <tr><td>DRONE</td><td>Octave · Notes · Cadence · Follow</td></tr>
+      <tr><td>MOTIF</td><td>Octave · Pattern · Rhythm · Divide</td></tr>
+    </table>
+    <h3>Perform track states</h3>
+    <div><span class="mono">&gt;</span> playing · <span class="mono">.</span> paused · <span class="mono">*</span> armed (stopped) · <span class="mono">m</span> muted · inverted = selected (PRESETS)</div>
+    <h3>Colours</h3>
+    <div><span class="sw" style="background:#ff7529"></span>label <span class="sw" style="background:#3a92ff"></span>value <span class="sw" style="background:#ffa600"></span>waiting <span class="sw" style="background:#ef9ec6"></span>modulated <span class="sw" style="background:#00c000"></span>playing <span class="sw" style="background:#9a9a9a"></span>off</div>
+
+  </section>
+
+  <section>
+    <h2 style="--c:var(--deg)">Engines</h2>
+    <table>
+      <tr><td><b>PAD</b></td><td>Holds the chord. Position 0–100, Range 1–24 notes, Spread CLOSE OPEN R+CLOSE R+5THS R+3/7 SPARSE, Strum, Quantize, Retrigger</td></tr>
+      <tr><td><b>DRONE</b></td><td>Root (+5th, +octave). Follow KEY / CHORD. Cadence HOLD or a rhythm, Gate</td></tr>
+      <tr><td><b>MOTIF</b></td><td>Pattern (which notes) × Rhythm (when). Pattern 1–64 or NZ, Octave, Step, lengths, Variation (FWD BWD PING-PONG ODD/EVEN RANDOM WALK), Divide 1/1–1/32 + triplets, Gate/LEGATO, Accent, Offset, Probability</td></tr>
+    </table>
+    <h3 style="--c:var(--deg)">Harmony</h3>
+    <ul style="margin:1px 0;padding-left:12px">
+      <li>Key, mode (16), degree I–VII, type: every track plays from this chord and scale.</li>
+      <li>Degrees land at <b>Quantize</b> (BAR by default). Key, mode and type are armed: they land with the next degree (press the same degree to land them). Stopped: at once.</li>
+    </ul>
+    <h3 style="--c:var(--deg)">Chord sequencer <span class="k pg">SEQ</span></h3>
+    <ul style="margin:1px 0;padding-left:12px">
+      <li>8 sequences; K1 picks the preset's. Sections A–D × 8 steps: length (8ths), key, mode (<span class="mono">--</span> = keep), degree, type.</li>
+      <li>Song: 16 slots of section × repeats, loops. <span class="k ky">ARM</span> to play; STOP re-arms; a degree key overrides until the next step.</li>
+    </ul>
+    <h3 style="--c:var(--deg)">Modulation <span class="k pg">LFO</span></h3>
+    <ul style="margin:1px 0;padding-left:12px">
+      <li>16 slots: source <span class="arrow">→</span> destination × amount. Sources: LFO 1–4, MOD 1–4 (DRIFT SWELL STEPS RISE), velocity, mod wheel, bend, aftertouch.</li>
+      <li>Matrix: SELECT a slot, ALGORITHM on/off, K1 source, K2 destination (… CC 0–119), K3 track, K4 amount.</li>
+      <li>Pink = what plays. STOP or loading a preset clears modulation.</li>
+    </ul>
+    <h3 style="--c:var(--deg)">Noise <span class="k pg">ARP</span>×3</h3>
+    <div>Pattern NZ = Perlin-noise melody. K1–K4: X (move all), Zoom, Ruff, Persistence. Each track: Lane, Pool.</div>
+    <h3 style="--c:var(--act)">Saving</h3>
+    <table>
+      <tr><td>Preset</td><td><span class="k pg">SAVE</span> SELECT a slot: <span class="k ac">REC</span>×2 save, <span class="k ac">PLAY</span> load</td></tr>
+      <tr><td>Library</td><td><span class="k ac">REC</span>×2 on its editor; Libraries <span class="k ac">PLAY</span>×2 = revert</td></tr>
+      <tr><td>Factory 1–24</td><td><span class="k ac">REC</span>×2 copies to the SAVE&gt; number (K4)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2 style="--c:var(--act)">Clock <span style="font-weight:500">(GLO)</span></h2>
+    <table>
+      <tr><td>Internal</td><td>10–300 BPM, TAP, swing 50–75 % on 1/16 or 1/8</td></tr>
+      <tr><td>External</td><td>SOURCE TRS / USB / BLE, header <span class="mono">EXT</span>. START from the top, STOP keeps the place, CONTINUE, Song Position. <b>2nd STOP</b> disarms all</td></tr>
+      <tr><td>PLAY (ext.)</td><td>Disarm / re-arm every track</td></tr>
+      <tr><td>NO START</td><td>WAIT for START, or FOLLOW ticks</td></tr>
+      <tr><td>Metronome</td><td>GLO×2: <span class="k ac">REC</span> on/off, MASTER = volume</td></tr>
+    </table>
+    <h2 style="--c:var(--act);margin-top:6px">MIDI in <span style="font-weight:500">(FX)</span></h2>
+    <table>
+      <tr><td>Control ch</td><td>16 by default. Notes = chords, CCs below, PC 0–16 = P00–P16</td></tr>
+      <tr><td>WHITE</td><td>C–B = I–VII</td></tr>
+      <tr><td>WHT+BLK</td><td>+ C# TRIAD, D# 7TH, F# SUS4, G# 9TH, A# ALT</td></tr>
+      <tr><td>KEY / KEY+</td><td>Scale notes = degrees; KEY+: 2nd held key = type</td></tr>
+      <tr><td>Transpose ch</td><td>C major in <span class="arrow">→</span> current key &amp; mode out</td></tr>
+      <tr><td>Harmony out</td><td>Chord as CC 20–23: chain two Doodlers</td></tr>
+    </table>
+    <h3>Control-channel CCs</h3>
+    <table>
+      <tr><td class="mono">14/46</td><td>Tempo (BPM×10)</td><td class="mono">28</td><td>Play/stop</td></tr>
+      <tr><td class="mono">20 21</td><td>Key, mode</td><td class="mono">29</td><td>Arm song</td></tr>
+      <tr><td class="mono">22 23</td><td>Degree, type</td><td class="mono">30 31</td><td>Resync, MOD ALL</td></tr>
+      <tr><td class="mono">24 25</td><td>Invert, quantize</td><td class="mono">85–88</td><td>Noise</td></tr>
+      <tr><td class="mono">26 27</td><td>Swing, grid</td><td class="mono">102–117</td><td>Track 1–16 play</td></tr>
+      <tr><td class="mono">1</td><td>Mod wheel (source)</td><td class="mono">118 / 119</td><td>All tracks / PANIC</td></tr>
+    </table>
+    <p class="note">On/off CCs: 64–127 = on. A setting with <i>n</i> choices splits 0–127 into <i>n</i> bands.</p>
+  </section>
+</div>
+
+<footer>
+  <span><b>Getting started:</b> PLAY, then white keys 1–16 (1 PAD, 2 DRONE, 3–16 motifs); black keys change the chord.</span>
+  <span><b>Out:</b> USB (+BLE), track <i>n</i> → channel <i>n</i>.</span>
+  <span><b>Backup:</b> <span class="mono">python tools/preset_sysex.py --backup doodler.syx</span></span>
+</footer>
+</div>
+
+<script>
+// The 27 keys, drawn here so the labels line up. Printing runs scripts (headless Edge/Chrome).
+(() => {
+  const NS = 'http://www.w3.org/2000/svg', g = document.getElementById('keys');
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
+  const x0 = 80, kw = 52.5;
+  for (let i = 0; i < 16; ++i) {
+    const x = x0 + i * kw + 3;
+    g.append(el('rect', { class: 'wk', x, y: 300, width: kw - 6, height: 74, rx: 8 }));
+    g.append(el('text', { class: 'kn', x: x + (kw - 6) / 2, y: 345, fill: '#c2410c' }, String(i + 1)));
+  }
+  const blacks = [[0, 'I'], [1, 'II'], [2, 'III'], [4, 'IV'], [5, 'V'], [7, 'VI'], [8, 'VII'], [9, 'ARM'], [11, 'RSY'], [12, 'MOD'], [14, 'TAP']];
+  blacks.forEach(([i, n], k) => {
+    const cx = x0 + (i + 1) * kw;
+    g.append(el('rect', { class: 'bk', x: cx - 21, y: 222, width: 42, height: 70, rx: 8 }));
+    g.append(el('text', { class: 'kn', x: cx, y: 262, fill: k < 7 ? '#b794f6' : '#ff8a4c' }, n));
+  });
+  g.append(el('text', { class: 'ks', x: 500, y: 389, fill: '#b7c2c7' }, 'white keys: tracks 1–16 (play / pause, or mute)'));
+})();
+</script>
+</body>
+</html>
